@@ -1,13 +1,14 @@
 cmake_minimum_required(VERSION 3.22)
+
 project(ETHER VERSION 0.1.0)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Point this at your JUCE checkout, or pass -DJUCE_DIR=... to CMake.
 if(NOT DEFINED JUCE_DIR)
-    message(FATAL_ERROR "Set JUCE_DIR to your JUCE folder, e.g. -DJUCE_DIR=C:/JUCE")
+    message(FATAL_ERROR "Set JUCE_DIR to your JUCE folder")
 endif()
+
 add_subdirectory(${JUCE_DIR} JUCE)
 
 juce_add_plugin(ETHER
@@ -25,23 +26,26 @@ juce_add_plugin(ETHER
 )
 
 juce_generate_juce_header(ETHER)
+
 target_sources(ETHER PRIVATE
     PluginProcessor.cpp
     PluginProcessor.h
     PluginEditor.cpp
     PluginEditor.h
 )
-)
+
 target_compile_definitions(ETHER PUBLIC
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0
     JUCE_VST3_CAN_REPLACE_VST2=0
 )
-target_link_libraries(ETHER PRIVATE
-    juce::juce_audio_utils
-    juce::juce_dsp
+
+target_link_libraries(ETHER
+    PRIVATE
+        juce::juce_audio_utils
+        juce::juce_dsp
     PUBLIC
-    juce::juce_recommended_config_flags
-    juce::juce_recommended_lto_flags
-    juce::juce_recommended_warning_flags
+        juce::juce_recommended_config_flags
+        juce::juce_recommended_lto_flags
+        juce::juce_recommended_warning_flags
 )
