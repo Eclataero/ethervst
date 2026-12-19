@@ -26,10 +26,11 @@ juce_add_plugin(ETHER
 
 juce_generate_juce_header(ETHER)
 target_sources(ETHER PRIVATE
-    Source/PluginProcessor.cpp
-    Source/PluginProcessor.h
-    Source/PluginEditor.cpp
-    Source/PluginEditor.h
+    PluginProcessor.cpp
+    PluginProcessor.h
+    PluginEditor.cpp
+    PluginEditor.h
+)
 )
 target_compile_definitions(ETHER PUBLIC
     JUCE_WEB_BROWSER=0
