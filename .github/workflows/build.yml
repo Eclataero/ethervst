@@ -1,0 +1,35 @@
+name: Build ETHER VST3 (Windows)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout ETHER
+        uses: actions/checkout@v4
+
+      - name: Checkout JUCE
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: 8.0.6
+          path: JUCE
+          submodules: recursive
+
+      - name: Configure
+        run: cmake -S . -B build -DJUCE_DIR=${{ github.workspace }}/JUCE -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build VST3
+        run: cmake --build build --config Release --target ETHER_VST3 --parallel
+
+      - name: Upload VST3 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ETHER-Windows-VST3
+          path: build/ETHER_artefacts/Release/VST3/ETHER.vst3
+          if-no-files-found: error
+          compression-level: 9
